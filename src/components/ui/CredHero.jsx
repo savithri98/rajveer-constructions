@@ -4,10 +4,9 @@ import { ArrowDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const SLIDES = [
-    // Pexels 4K Construction/Architecture (No hotlinking restrictions)
-    'https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=3840',
-    'https://images.pexels.com/photos/1123982/pexels-photo-1123982.jpeg?auto=compress&cs=tinysrgb&w=3840',
-    'https://images.pexels.com/photos/585419/pexels-photo-585419.jpeg?auto=compress&cs=tinysrgb&w=3840'
+    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=3840&q=80',
+    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=3840&q=80',
+    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=3840&q=80'
 ];
 
 function SlideshowBackground() {
@@ -63,9 +62,9 @@ export default function CredHero() {
                 <motion.div className="absolute inset-0 z-0" style={{ y: ySlides }}>
                     <SlideshowBackground />
                     {/* Bottom fade to black */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                     {/* Soft side vignettes */}
-                    <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 80% at 50% 50%, transparent 45%, rgba(0,0,0,0.75) 100%)' }} />
+                    <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 80% at 50% 50%, transparent 45%, rgba(0,0,0,0.75) 100%)' }} />
                 </motion.div>
 
                 {/* ── Phase 1: Full-screen brand name ── */}
@@ -131,7 +130,7 @@ export default function CredHero() {
                             textTransform: 'uppercase',
                         }}
                     >
-                        Premium Homes · Solapur · Est. 2020
+                        Premium Homes · Solapur · Est. 2025
                     </motion.p>
                 </motion.div>
 

@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Shield, Gem, Home as HomeIcon, Award, ChevronRight, Star, Ruler, Hammer, HardHat } from 'lucide-react';
 import { fadeInUp, slideInLeft, slideInRight, staggerContainer } from '../utils/animations';
 import Magnetic from '../components/ui/Magnetic';
+import HeroCanvas from '../components/ui/HeroCanvas';
 
 /* ─── Shared Components ─── */
 const SectionHeading = ({ badge, title, highlight, description }) => (
@@ -75,8 +76,8 @@ const CEOSection = () => {
                         <div className="relative overflow-hidden group aspect-[4/5] object-cover bg-[#0a0a0a] border border-white/5 flex items-end justify-center">
                             <motion.img
                                 style={{ y: imgY }}
-                                src="/ceo.png"
-                                alt="Akash Jeurkar - CEO"
+                                src="/ceo1-nobg.png"
+                                alt="Akash Jeurkar - Founder"
                                 className="w-[110%] h-[115%] object-cover object-top relative grayscale-[50%] contrast-125 group-hover:grayscale-0 transition-all duration-700 mt-auto"
                             />
                             {/* Sharp dark gradient bottom to ground the cut-out image smoothly */}
@@ -94,7 +95,7 @@ const CEOSection = () => {
                                 </motion.p>
                                 <div className="flex items-center gap-4">
                                     <div className="w-6 h-[2px] bg-white" />
-                                    <p className="text-gray-400 tracking-[0.2em] text-xs uppercase font-bold">Founder & CEO</p>
+                                    <p className="text-gray-400 tracking-[0.2em] text-xs uppercase font-bold">Founder</p>
                                 </div>
                             </div>
                         </div>
@@ -234,6 +235,19 @@ const StatsSection = () => (
                     </motion.div>
                 ))}
             </div>
+        </div>
+    </section>
+);
+
+/* ─── ThreeJS Canvas Section ─── */
+const ThreeJSSection = () => (
+    <section className="h-[80vh] md:h-screen w-full relative bg-[#000000] border-b border-white/5 flex items-center justify-center overflow-hidden">
+        {/* Subtle radial gradient to highlight the glass blocks */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-black to-black opacity-40 z-0 pointer-events-none" />
+
+        {/* The 3D Canvas */}
+        <div className="absolute inset-0 z-10 w-full h-full">
+            <HeroCanvas />
         </div>
     </section>
 );
@@ -395,6 +409,7 @@ const Home = () => {
             <HeroSection />
             <CEOSection />
             <StatsSection />
+            <ThreeJSSection />
             <QualitySection />
             <ProcessSection />
             <ProjectsSection />

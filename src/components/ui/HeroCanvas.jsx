@@ -4,7 +4,7 @@ import { Float, ContactShadows } from '@react-three/drei';
 
 function GlassBlock({ position, args, color, speed = 1.5, floatIntensity = 1 }) {
   const meshRef = useRef();
-  
+
   return (
     <Float speed={speed} rotationIntensity={0.4} floatIntensity={floatIntensity}>
       <mesh ref={meshRef} position={position} castShadow>
@@ -51,7 +51,7 @@ export default function HeroCanvas() {
   return (
     <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0 }}>
       <Canvas
-        camera={{ position: [0, 2, 10], fov: 40 }}
+        camera={{ position: [0, 1, 8], fov: 45 }}
         gl={{ antialias: true, alpha: true }}
         style={{ background: 'transparent' }}
       >
@@ -60,10 +60,12 @@ export default function HeroCanvas() {
           <directionalLight position={[5, 8, 5]} intensity={1.5} color="#ffffff" castShadow />
           <pointLight position={[-5, 3, -5]} intensity={0.5} color="#d4d4d8" />
 
-          <ArchitectureCluster />
+          <group scale={[1.8, 1.4, 1.4]}>
+            <ArchitectureCluster />
+          </group>
 
           <ContactShadows
-            position={[0, -3.5, 0]}
+            position={[0, -4.2, 0]}
             opacity={0.3}
             scale={15}
             blur={2.5}
